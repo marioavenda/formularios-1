@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Registro de Usuario</h1>
+    <form action="procesa.php" onsubmit="return valideFormulario()">
+        <label for="nombre">Nombre</label>
+        <input type="text" name="nombre" id="nombre">
+        <p>
+            <label for="edad">Edad</label>
+            <input type="number" name="edad" id="edad">
+        </p>
+        <p>
+            <label for="contra">Contraseña</label>
+            <input type="password" name="contra" id="contra">
+        </p>
+        <input type="submit" value="Registrar usuario">
+    </form>
+    <script>
+        function valideFormulario(){
+            let nombreAValidar = document.getElementById("nombre").value;
+            if ( nombreAValidar.length==0){
+                alert("El nombre no puede estar vacío");
+                return false;
+            }
+            let edadAValidar = document.getElementById("edad").value;
+            if (edadAValidar<16){
+                alert("La edad no puede ser menor de 16")
+                return false
+            }
+            let contraAValidar = document.getElementById("contra").value;
+            if (contraAValidar.length<6){
+                alert("Debes poner una contraseña de más de 6 caracteres")
+                return false
+            }
+            alert("Formulario correcto, proceso a enviar");
+            return true;
+        }
+    </script>
+</body>
+</html>
